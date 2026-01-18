@@ -1,0 +1,47 @@
+# Local environment files
+.env
+.env.local
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+.gitkeep
+
+# Database backups
+*.sql.zip
+*.sql.bak
+
+# Composer
+vendor/
+composer.lock
+
+# Node modules (if any)
+node_modules/
+npm-debug.log
+
+# Cache
+.cache/
+*.cache
+
+# Build files
+dist/
+build/
+
+# Archives
+*.zip
+*.tar.gz
+*.rar

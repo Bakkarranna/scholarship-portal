@@ -1,0 +1,76 @@
+# Security Configuration for Scholarship Portal
+
+# Enable mod_rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Prevent direct access to sensitive files
+    RewriteRule ^config\.php$ - [F,L]
+    RewriteRule ^database\.sql$ - [F,L]
+    RewriteRule ^README\.md$ - [F,L]
+    RewriteRule ^\.htaccess$ - [F,L]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Enable XSS protection
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Remove Server header
+    Header always unset Server
+    Header always unset X-Powered-By
+</IfModule>
+
+# PHP Configuration
+<IfModule mod_php.c>
+    # Prevent file uploads to be executed
+    php_flag engine on
+    
+    # Disable remote file includes
+    php_flag allow_url_fopen off
+    php_flag allow_url_include off
+    
+    # Limit upload size (5MB)
+    php_value upload_max_filesize 5M
+    php_value post_max_size 5M
+    
+    # Set session timeout (1 hour)
+    php_value session.gc_maxlifetime 3600
+</IfModule>
+
+# Prevent directory listing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>
+
+# Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # HTML files - no caching
+    ExpiresByType text/html "now"
+    
+    # CSS and JavaScript - 1 week
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    
+    # Images - 30 days
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>
